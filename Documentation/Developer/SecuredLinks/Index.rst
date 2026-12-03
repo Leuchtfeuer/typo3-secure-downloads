@@ -58,6 +58,6 @@ Get a link that is only valid for user `29`, with user group `12`, is generated 
            ->withUser(29)
            ->withPage(89)
            ->withGroups([12])
-           ->withTimeout(1659650400)
+           ->withLinkTimeout(1659650400)
            ->getUrl();
    }
