@@ -312,7 +312,7 @@ class TokenRefreshMiddlewareTest extends TestCase
         $token = TokenRegistry::getToken();
         $this->setPrivateProperty(SecureLinkFactory::class, $secureLinkFactory, 'token', $token);
 
-        $secureLinkFactory->withUser(1)
+        $secureLinkFactory = $secureLinkFactory->withUser(1)
             ->withGroups([0, -2, 1])
             ->withPage(1)
             ->withLinkTimeout(time() + 60)
@@ -395,7 +395,7 @@ class TokenRefreshMiddlewareTest extends TestCase
         $token = TokenRegistry::getToken();
         $this->setPrivateProperty(SecureLinkFactory::class, $secureLinkFactory, 'token', $token);
 
-        $secureLinkFactory->withUser(1)
+        $secureLinkFactory = $secureLinkFactory->withUser(1)
             ->withGroups([0, -2, 1])
             ->withPage(1)
             ->withLinkTimeout(time() + 60)
@@ -409,7 +409,7 @@ class TokenRefreshMiddlewareTest extends TestCase
 
         $response = new HtmlResponse($content, 200);
 
-        $secureLinkFactory->withUser(2);
+        $secureLinkFactory = $secureLinkFactory->withUser(2);
 
         $expectedUrl = $secureLinkFactory->getUrl();
 

@@ -124,6 +124,6 @@ abstract class AbstractToken
 
     public function getHash(): string
     {
-        return md5($this->getUser() . implode('', $this->getGroups()) . $this->getFile() . $this->getPage());
+        return md5(serialize([$this->getUser(), $this->getGroups(), $this->getFile(), $this->getPage(), $this->getExp()]));
     }
 }

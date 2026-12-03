@@ -78,6 +78,12 @@ class SecureLinkFactory implements SingletonInterface
         }
     }
 
+    public function __clone()
+    {
+        // The factory is a singleton, so with*() must not change the token that later links are built from
+        $this->token = clone $this->token;
+    }
+
     private function getRequest(): ?ServerRequestInterface
     {
         return $GLOBALS['TYPO3_REQUEST'] ?? null;
@@ -149,7 +155,7 @@ class SecureLinkFactory implements SingletonInterface
     public function withUser(int $user): self
     {
         $clonedObject = clone $this;
-        $this->token->setUser($user);
+        $clonedObject->token->setUser($user);
 
         return $clonedObject;
     }
